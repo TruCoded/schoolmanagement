@@ -1,1 +1,1 @@
-# schoolmanagaement
+# schoolmanagement
