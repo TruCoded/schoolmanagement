@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty - St. Joseph Public School</title>
+    <style>
+        /* General Page Reset & Background (Consistent with global styles) */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f4f6f9 0%, #ffffff 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Style */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-bottom: 3px solid #d4af37; 
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px; 
+        }
+
+        .school-logo {
+            width: 90px;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .school-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .header-container h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: #002147; 
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation Bar Style */
+        nav {
+            background-color: #002147; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center; 
+            gap: 12px;
+        }
+
+        nav ul li a {
+            display: block;
+            color: #f4f6f9;
+            text-align: center;
+            padding: 8px 18px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-radius: 4px;
+            transition: all 0.25s ease-in-out;
+        }
+
+        nav ul li a:hover, nav ul li.active a {
+            background-color: #d4af37;
+            color: #002147;
+            box-shadow: 0 3px 8px rgba(212, 175, 55, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Faculty Hero Banner */
+        .faculty-hero {
+            background: linear-gradient(rgba(0, 33, 71, 0.85), rgba(0, 33, 71, 0.85)), url('Pictures/slider01.jpg.jpeg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .faculty-hero h2 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .faculty-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #f4f6f9;
+        }
+
+        /* Main Content Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Department Heading Blocks */
+        .dept-title {
+            color: #002147;
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Grid Layout for Faculty Cards */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Faculty Card Styles */
+        .faculty-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border-top: 4px solid #002147;
+            padding: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .faculty-card.admin-card {
+            border-top-color: #d4af37;
+        }
+
+        .faculty-info h3 {
+            margin: 0 0 5px 0;
+            color: #002147;
+            font-size: 1.3rem;
+        }
+
+        .faculty-role {
+            font-weight: 700;
+            color: #d4af37;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .faculty-card.admin-card .faculty-role {
+            color: #002147;
+        }
+
+        .faculty-qualifications {
+            background-color: #f8fafc;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 0;
+            font-size: 0.88rem;
+            color: #555;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .faculty-qualifications li {
+            margin-bottom: 4px;
+        }
+
+        .faculty-qualifications li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Modern Detailed Footer */
+        footer {
+            background: #111111;
+            color: #aaaaaa;
+            padding: 40px 20px 20px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            border-top: 4px solid #d4af37;
+            text-align: left;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .footer-section p {
+            margin: 8px 0;
+            color: #cccccc;
+        }
+
+        .footer-section strong {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 15px;
+            }
+            .brand-wrapper {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+                padding: 0 15px;
+            }
+            nav ul li a {
+                padding: 10px;
+            }
+            .faculty-hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header-container">
+        <div class="brand-wrapper">
+            <img src="Pictures/WhatsApp_Image_2026-06-10_at_9.59.27_AM-removebg-preview.png" alt="School Logo" class="school-logo">
+            <h1 style="padding-bottom: 30px;">St. Joseph Public School</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu (Faculty set to active) -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Achievements.html">Achievements</a></li>
+            <li class="active"><a href="Faculty.html">Faculty</a></li>
+            <li><a href="login.html">Student Portal</a></li>
+            <li><a href="adminlogin.html">Admin Portal</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Title Hero Section -->
+    <section class="faculty-hero">
+        <h2>Our Expert Faculty</h2>
+        <p>Meet the dedicated team of educators, mentors, and scholars who pave the path of learning for our students every day.</p>
+    </section>
+
+    <main class="main-container">
+
+        <!-- Section 1: School Leadership -->
+        <h2 class="dept-title">School Leadership</h2>
+        <div class="faculty-grid">
+            
+            <div class="faculty-card admin-card">
+                <div class="faculty-info">
+                    <h3>Dr. Maria Henderson</h3>
+                    <span class="faculty-role">Principal / Head of School</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • Ph.D. in Educational Leadership (Stanford)<br>
+                    • M.A. in English Literature<br>
+                    • 18+ Years Administrative Experience
+                </p>
+            </div>
+
+            <div class="faculty-card admin-card">
+                <div class="faculty-info">
+                    <h3>Mr. Robert Vance</h3>
+                    <span class="faculty-role">Vice Principal</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • M.Ed. in Curriculum Design (Oxford)<br>
+                    • B.Sc. in Mathematics<br>
+                    • 12 Years Teaching & Administration
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Section 2: Science & Mathematics -->
+        <h2 class="dept-title">Science & Mathematics Department</h2>
+        <div class="faculty-grid">
+            
+            <div class="faculty-card">
+                <div class="faculty-info">
+                    <h3>Mrs. Clara Albright</h3>
+                    <span class="faculty-role">Head of Mathematics</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • M.Sc. in Pure Mathematics (MIT)<br>
+                    • Bachelor of Education (B.Ed.)<br>
+                    • AP Calculus Certified Instructor
+                </p>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-info">
+                    <h3>Dr. Alan Sterling</h3>
+                    <span class="faculty-role">Senior Physics Mentor</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • Ph.D. in Astrophysics<br>
+                    • M.Sc. in Physics & Robotics Science<br>
+                    • National Olympiad Trainer
+                </p>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-info">
+                    <h3>Ms. Sarah Jenkins</h3>
+                    <span class="faculty-role">Chemistry Instructor</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • M.Sc. in Organic Chemistry<br>
+                    • B.Ed. in Secondary Science Education<br>
+                    • Lab Safety Management Officer
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Section 3: Humanities & Languages -->
+        <h2 class="dept-title">Humanities & Languages Department</h2>
+        <div class="faculty-grid">
+            
+            <div class="faculty-card">
+                <div class="faculty-info">
+                    <h3>Mr. Jonathan Wilde</h3>
+                    <span class="faculty-role">Head of English Literature</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • M.A. in English & Creative Writing<br>
+                    • Cambridge CELTA Certified Educator<br>
+                    • Chief Editor of School Publications
+                </p>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-info">
+                    <h3>Mrs. Evelyn Martinez</h3>
+                    <span class="faculty-role">History & Social Studies Lead</span>
+                </div>
+                <p class="faculty-qualifications">
+                    <strong>Credentials:</strong><br>
+                    • M.A. in World History & Geopolitics<br>
+                    • B.A. in Archaeology<br>
+                    • Model United Nations Coordinator
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Shared Detailed Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>St. Joseph International School</h3>
+                <p>Nurturing young minds, building future leaders, and fostering a lifelong commitment to wisdom, discipline, and success.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Details</h3>
+                <p><strong>Address:</strong> 123 Education Lane, Campus Square, Cityville, ST 54321</p>
+                <p><strong>Email:</strong> info@stjosephinternationalschool.edu</p>
+            </div>
+            <div class="footer-section">
+                <h3>Office Hours</h3>
+                <p><strong>Phone:</strong> +1 (555) 019-8234</p>
+                <p><strong>Mon - Fri:</strong> 8:00 AM - 4:00 PM</p>
+                <p><strong>Saturday:</strong> 9:00 AM - 1:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 St. Joseph International School. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>

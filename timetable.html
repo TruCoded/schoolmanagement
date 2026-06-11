@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal & Time Table</title>
+
+<style>
+/* Base Reset and Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    
+    /* Premium golden gradient overlay blended over the background image */
+    background: linear-gradient(
+        135deg,
+        rgba(191, 149, 63, 0.45) 0%,
+        rgba(252, 246, 186, 0.30) 25%,
+        rgba(179, 135, 40, 0.55) 50%,
+        rgba(251, 245, 183, 0.30) 75%,
+        rgba(170, 119, 28, 0.60) 100%
+    ), url('slider01 copy.jpg');
+    
+    /* Background optimization rules */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #333;
+}
+
+.wrapper {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Login Card */
+.login-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    color: #aa771c;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #b38728;
+    box-shadow: 0 0 5px rgba(179, 135, 40, 0.3);
+}
+
+.error-message {
+    color: #d9534f;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(
+        135deg,
+        #b38728 0%,
+        #aa771c 100%
+    );
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.login-footer a {
+    color: #aa771c;
+    text-decoration: none;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* Time Table Card */
+.timetable-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.timetable-container h2 {
+    text-align: center;
+    color: #aa771c;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 2px solid #b38728;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(
+        135deg,
+        #b38728 0%,
+        #aa771c 100%
+    );
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #fff9e6;
+}
+
+.break {
+    background: #ffe082;
+    font-weight: bold;
+}
+
+.day {
+    font-weight: bold;
+    color: #aa771c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="timetable-container">
+        <h2>Weekly School Time Table</h2>
+
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>9:00-10:00</th>
+                <th>10:00-11:00</th>
+                <th>11:00-12:00</th>
+                <th>12:00-1:00</th>
+                <th>1:00-2:00</th>
+                <th>2:00-3:00</th>
+            </tr>
+            <tr>
+                <td class="day">Monday</td>
+                <td>Maths</td>
+                <td>English</td>
+                <td>Science</td>
+                <td class="break">BREAK</td>
+                <td>Hindi</td>
+                <td>Social Science</td>
+            </tr>
+            <tr>
+                <td class="day">Tuesday</td>
+                <td>English</td>
+                <td>Maths</td>
+                <td>General Studies</td>
+                <td class="break">BREAK</td>
+                <td>Science</td>
+                <td>Hindi</td>
+            </tr>
+            <tr>
+                <td class="day">Wednesday</td>
+                <td>Science</td>
+                <td>Social Science</td>
+                <td>Maths</td>
+                <td class="break">BREAK</td>
+                <td>English</td>
+                <td>General Studies</td>
+            </tr>
+            <tr>
+                <td class="day">Thursday</td>
+                <td>Hindi</td>
+                <td>Science</td>
+                <td>English</td>
+                <td class="break">BREAK</td>
+                <td>Maths</td>
+                <td>Social Science</td>
+            </tr>
+            <tr>
+                <td class="day">Friday</td>
+                <td>General Studies</td>
+                <td>Hindi</td>
+                <td>Social Science</td>
+                <td class="break">BREAK</td>
+                <td>Science</td>
+                <td>Maths</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

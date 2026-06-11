@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Joseph International School - Attendance Module</title>
+
+<style>
+*{
+    css
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(191,149,63,0.45) 0%,
+        rgba(252,246,186,0.30) 25%,
+        rgba(179,135,40,0.55) 50%,
+        rgba(251,245,183,0.30) 75%,
+        rgba(170,119,28,0.60) 100%
+    ),
+    url('slider01 copy.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+header{
+    background:rgba(255,255,255,0.92);
+    border-top:4px solid #0a1931;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:25px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+header h1{
+    color:#b38728;
+}
+
+header h3{
+    color:#444;
+}
+
+header h1,
+header h3{
+    width:100%;
+    text-align:center;
+}
+
+.back-btn{
+    align-self:flex-end;
+    margin-top:-45px;
+    text-decoration:none;
+    color:#0a1931;
+    background:white;
+    border:1px solid rgba(10,25,49,0.12);
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#f5f7fa;
+}
+
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.25);
+
+}
+
+h2{
+    color:#aa771c;
+    margin-bottom:15px;
+}
+
+input{
+    width:250px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#b38728;
+    box-shadow:0 0 5px rgba(179,135,40,0.3);
+}
+
+.present-btn,
+.absent-btn{
+    background:linear-gradient(
+        135deg,
+        #b38728 0%,
+        #aa771c 100%
+    );
+
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.present-btn:hover,
+.absent-btn:hover{
+    opacity:0.9;
+}
+
+th{
+    background:#aa771c;
+    color:white;
+}
+
+td{
+    background:white;
+}
+
+.box{
+    border-radius:10px;
+    color:white;
+    padding:20px;
+}
+
+.present{
+    background:linear-gradient(
+        135deg,
+        #b38728,
+        #aa771c
+    );
+}
+
+.absent{
+    background:linear-gradient(
+        135deg,
+        #b38728,
+        #aa771c
+    );
+}
+
+.percent{
+    background:linear-gradient(
+        135deg,
+        #b38728,
+        #aa771c
+    );
+}
+
+.day{
+    background:white;
+    border-radius:6px;
+    font-weight:600;
+}
+
+.present-day{
+    background:#5cb85c;
+    color:white;
+}
+
+.absent-day{
+    background:#d9534f;
+    color:white;
+}
+
+#msg{
+    color:#aa771c;
+    font-weight:600;
+}
+
+.student-bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:20px 0 0 0;
+    width:100%;
+    max-width:none;
+    padding:12px 18px;
+    box-sizing:border-box;
+    background:#0a1931;
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:12px;
+    justify-content:flex-start;
+}
+
+.student-avatar{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0a1931,#b38728);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:600;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.student-info{
+    text-align:left;
+}
+
+.student-name{
+    color:white;
+    font-size:15px;
+    font-weight:600;
+}
+
+.student-meta{
+    color:rgba(255,255,255,0.75);
+    font-size:12px;
+}
+
+footer{
+    text-align:center;
+    color:#aa771c;
+    padding:20px;
+}
+```
+
+}
+  body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(191,149,63,0.45) 0%,
+        rgba(252,246,186,0.30) 25%,
+        rgba(179,135,40,0.55) 50%,
+        rgba(251,245,183,0.30) 75%,
+        rgba(170,119,28,0.60) 100%
+    ),
+    url('slider01 copy.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+header{
+    header{
+    background:#ffffff;
+    color:#aa771c;
+    border-bottom:2px solid #b38728;
+}
+    text-align:center;
+    padding:25px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.3);
+}
+
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+.card{
+    background:white;
+
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+
+h1,h3{
+    color:#aa771c;
+
+}
+
+h2{
+    h2{
+    color:#aa771c;
+
+}
+
+input{
+    width:250px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-left:5px;
+}
+.present-day{
+    background:#228B22;
+    color:white;
+}
+
+.absent-day{
+    background:#DC143C;
+    color:white;
+}
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    th{
+    background:#aa771c;
+    color:white;
+}
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f5f5f5;
+}
+
+.summary{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+}
+
+.box{
+    width:220px;
+    text-align:center;
+    color:white;
+    padding:20px;
+    margin:10px;
+    border-radius:10px;
+}
+
+.present{
+    background:#228B22;
+}
+
+.absent{
+    background:#DC143C;
+}
+
+.percent{
+    background:#DAA520;
+}
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+    margin-top:15px;
+}
+
+.day.present-day{
+    background:#228B22;
+    color:white;
+}
+
+.absent-day{
+    background:#DC143C;
+    color:white;
+}{
+    padding:15px;
+    text-align:center;
+    border-radius:5px;
+    background:#EAEAEA;
+    font-weight:bold;
+}
+
+ul{
+    margin-left:20px;
+}
+
+#msg{
+    margin-top:10px;
+    font-weight:bold;
+    color:#001F4D;
+}
+
+footer{
+    text-align:center;
+    color:#FFD700;
+    padding:15px;
+}
+.title{
+    color:
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="title">St. Joseph International School</h1>
+    <h3>Attendance Management System</h3>
+    <a href="student-dashboard.html" class="back-btn">← Back to Dashboard</a>
+    <div class="student-bar">
+        <div class="student-avatar" id="studentAvatar">
+            DS
+        </div>
+        <div class="student-info">
+            <div class="student-name" id="studentName">
+                Demo Student
+            </div>
+            <div class="student-meta" id="studentMeta">
+                Grade 10-A • DEMO001
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Attendance Page -->
+    <div class="card">
+        <h2>Attendance Page</h2>
+
+        <p>Attendance information for the currently logged in student.</p>
+    </div>
+
+    <!-- Attendance Statistics -->
+    <div class="card">
+        <h2>Attendance Statistics</h2>
+
+        <div class="summary">
+
+            <div class="box present">
+                <h3>Present</h3>
+                <h1 id="presentCount">0</h1>
+            </div>
+
+            <div class="box absent">
+                <h3>Absent</h3>
+                <h1 id="absentCount">0</h1>
+            </div>
+
+            <div class="box percent">
+                <h3>Attendance %</h3>
+                <h1 id="percentage">0%</h1>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Attendance Records Table -->
+    <div class="card">
+        <h2>Attendance Records Table</h2>
+
+        <table id="attendanceTable">
+            <tr>
+                <th>Date</th>
+                <th>Student Name</th>
+                <th>Status</th>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Present/Absent Summary -->
+    <div class="card">
+        <h2>Present / Absent Summary</h2>
+
+        <p>Total Present Days:
+        <b id="summaryPresent">0</b></p>
+
+        <br>
+
+        <p>Total Absent Days:
+        <b id="summaryAbsent">0</b></p>
+    </div>
+
+    <!-- Calendar-based Attendance Display -->
+    <div class="card">
+        <h2>Calendar-based Attendance Display</h2>
+
+        <div class="calendar">
+
+    <div class="day absent-day">1</div>
+    <div class="day present-day">2</div>
+    <div class="day present-day">3</div>
+    <div class="day present-day">4</div>
+    <div class="day present-day">5</div>
+    <div class="day present-day">6</div>
+    <div class="day absent-day">7</div>
+
+    <div class="day absent-day">8</div>
+    <div class="day absent-day">9</div>
+    <div class="day present-day">10</div>
+    <div class="day present-day">11</div>
+    <div class="day present-day">12</div>
+    <div class="day present-day">13</div>
+    <div class="day present-day">14</div>
+
+    <div class="day absent-day">15</div>
+    <div class="day present-day">16</div>
+    <div class="day absent-day">17</div>
+    <div class="day present-day">18</div>
+    <div class="day present-day">19</div>
+    <div class="day present-day">20</div>
+    <div class="day present-day">21</div>
+
+    <div class="day absent-day">22</div>
+    <div class="day absent-day">23</div>
+    <div class="day present-day">24</div>
+    <div class="day present-day">25</div>
+    <div class="day present-day">26</div>
+    <div class="day present-day">27</div>
+    <div class="day present-day">28</div>
+
+    <div class="day present-day">29</div>
+    <div class="day present-day">30</div>
+
+</div>
+        <br>
+
+        <p><b>Calendar starts empty and attendance is recorded using the buttons above.</b></p>
+
+    </div>
+
+</div>
+
+<footer>
+    ©️ 2026 St. Joseph International School
+</footer>
+
+<script src="students.js"></script>
+<script>
+const rollNo = localStorage.getItem("currentStudent");
+
+let student;
+
+if(typeof students !== "undefined" && rollNo && students[rollNo]){
+    student = students[rollNo];
+}else{
+    student = {
+        name:"Demo Student",
+        attendance:{
+            present:80,
+            absent:10
+        }
+    };
+}
+
+const present = student.attendance.present;
+const absent = student.attendance.absent;
+const total = present + absent;
+const percentage = ((present / total) * 100).toFixed(1);
+
+document.getElementById("studentName").textContent = student.name;
+
+document.getElementById("studentMeta").textContent =
+`${student.class || 'Grade 10-A'} • ${rollNo || 'DEMO001'}`;
+
+const initials = (student.name || 'Demo Student')
+.split(' ')
+.map(word => word[0])
+.join('')
+.substring(0,2)
+.toUpperCase();
+
+document.getElementById("studentAvatar").textContent = initials;
+
+document.getElementById("presentCount").textContent = present;
+document.getElementById("absentCount").textContent = absent;
+document.getElementById("percentage").textContent = percentage + "%";
+document.getElementById("summaryPresent").textContent = present;
+document.getElementById("summaryAbsent").textContent = absent;
+</script>
+
+</body>
+</html>

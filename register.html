@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | St. Joseph International School</title>
+    <style>
+        /* Base Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            
+            /* Matching the login page background */
+            background: linear-gradient(135deg, rgba(191, 149, 63, 0.45) 0%, rgba(252, 246, 186, 0.3) 25%, rgba(179, 135, 40, 0.55) 50%, rgba(251, 245, 183, 0.3) 75%, rgba(170, 119, 28, 0.6) 100%), 
+                        url('slider01 copy.jpg');
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        .registration-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h2 {
+            color: #aa771c;
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group.full-width {
+            grid-column: span 2;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            background: #fdfdfd;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #b38728;
+            box-shadow: 0 0 0 3px rgba(179, 135, 40, 0.15);
+            background: #fff;
+        }
+
+        .btn-register {
+            grid-column: span 2;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #b38728 50%, #aa771c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(170, 119, 28, 0.3);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(170, 119, 28, 0.4);
+            filter: brightness(1.05);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer-link a {
+            color: #aa771c;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Success Message Overlay (Hidden by default) */
+        #successOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .success-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .success-card h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .btn-back-login {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #aa771c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .input-group.full-width {
+                grid-column: span 1;
+            }
+            .btn-register {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="registration-container">
+        <div class="header">
+            <h2>Join Our Community</h2>
+            <p>Enroll today at St. Joseph International School</p>
+        </div>
+
+        <form id="registrationForm" class="form-grid">
+            <div class="input-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="John" required>
+            </div>
+            <div class="input-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Doe" required>
+            </div>
+            
+            <div class="input-group full-width">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="john.doe@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="grade">Desired Grade</label>
+                <select id="grade" required>
+                    <option value="" disabled selected>Select Grade</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option>
+                    <option value="12">Grade 12</option>
+                </select>
+            </div>
+
+            <div class="input-group full-width">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="10-digit number" pattern="[0-9]{10}" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
+            </div>
+
+            <button type="submit" class="btn-register">Submit Registration</button>
+        </form>
+
+        <div class="footer-link">
+            Already have an account? <a href="login.html">Sign In</a>
+        </div>
+    </main>
+
+    <div id="successOverlay">
+        <div class="success-card">
+            <h3>Registration Submitted!</h3>
+            <p>Thank you for choosing St. Joseph International School. Our administration office will contact you shortly to complete the enrollment process.</p>
+            <a href="login.html" class="btn-back-login">Return to Login</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real app, we would send this data to a server
+            // For this demo, we'll just show the success message
+            document.getElementById('successOverlay').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>

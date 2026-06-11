@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Operations - School Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('slider01 copy.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        /* --- Minimalist Navigation Tabs --- */
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            color: #000;
+            background: #d4af37;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        h3 {
+            color: #e6ca65;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* --- Clean Form Layout --- */
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        input, select, textarea {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 14px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d4af37;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        input[type="file"] {
+            padding: 7px;
+            cursor: pointer;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .submit-btn {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .submit-btn:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        /* --- Minimalist Tables --- */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.6);
+            color: #d4af37;
+            padding: 12px 16px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+            color: #fff;
+        }
+
+        .attendance-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .attendance-options label {
+            margin-bottom: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .marks-input {
+            width: 100px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <h1>Teacher Management Portal</h1>
+
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab(event, 'attendance')">Attendance</button>
+            <button class="tab-btn" onclick="switchTab(event, 'homework')">Homework</button>
+            <button class="tab-btn" onclick="switchTab(event, 'results')">Results Entry</button>
+        </div>
+
+        <!-- Attendance Content -->
+        <div id="attendance" class="tab-content active">
+            <h2>Daily Attendance Record</h2>
+            <form id="attendanceForm" onsubmit="return validateAttendance(event)">
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label for="attClass">Select Class</label>
+                        <select id="attClass" name="attClass">
+                            <option value="">-- Choose Class --</option>
+                            <option value="Grade 10-A">Grade 10-A</option>
+                            <option value="Grade 10-B">Grade 10-B</option>
+                            <option value="Grade 10-C">Grade 10-C</option>
+                        </select>
+                        <div class="error-msg" id="attClassErr">Please select a class.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="attDate">Date</label>
+                        <input type="date" id="attDate" name="attDate">
+                        <div class="error-msg" id="attDateErr">Please pick a valid date.</div>
+                    </div>
+                </div>
+
+                <h3>Student Roll Call</h3>
+                <div class="table-container" style="margin-bottom: 25px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Name</th>
+                                <th>Status Selection</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>UE253101</td><td>Aarav Sharma</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253101" value="Present" checked> Present</label><label><input type="radio" name="status_UE253101" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253102</td><td>Vivaan Gupta</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253102" value="Present" checked> Present</label><label><input type="radio" name="status_UE253102" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253103</td><td>Aditya Mehta</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253103" value="Present" checked> Present</label><label><input type="radio" name="status_UE253103" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253104</td><td>Krishna Verma</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253104" value="Present" checked> Present</label><label><input type="radio" name="status_UE253104" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253105</td><td>Arjun Kapoor</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253105" value="Present" checked> Present</label><label><input type="radio" name="status_UE253105" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253106</td><td>Rohan Malhotra</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253106" value="Present" checked> Present</label><label><input type="radio" name="status_UE253106" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253107</td><td>Ishaan Khanna</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253107" value="Present" checked> Present</label><label><input type="radio" name="status_UE253107" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253108</td><td>Kabir Singh</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253108" value="Present" checked> Present</label><label><input type="radio" name="status_UE253108" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253109</td><td>Atharv Joshi</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253109" value="Present" checked> Present</label><label><input type="radio" name="status_UE253109" value="Absent"> Absent</label></div></td></tr>
+                            <tr><td>UE253110</td><td>Dev Patel</td><td><div class="attendance-options"><label><input type="radio" name="status_UE253110" value="Present" checked> Present</label><label><input type="radio" name="status_UE253110" value="Absent"> Absent</label></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Attendance</button>
+            </form>
+        </div>
+
+        <!-- Homework Content -->
+        <div id="homework" class="tab-content">
+            <h2>Upload Homework / Assignments</h2>
+            <form id="homeworkForm" onsubmit="return validateHomework(event)">
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label for="hwClass">Target Class</label>
+                        <select id="hwClass" name="hwClass">
+                            <option value="">-- Choose Class --</option>
+                            <option value="Grade 10-A">Grade 10-A</option>
+                            <option value="Grade 10-B">Grade 10-B</option>
+                            <option value="Grade 10-C">Grade 10-C</option>
+                        </select>
+                        <div class="error-msg" id="hwClassErr">Please select a class.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="hwSubject">Subject</label>
+                        <input type="text" id="hwSubject" placeholder="e.g., Computer Applications">
+                        <div class="error-msg" id="hwSubjectErr">Subject field cannot be empty.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="hwDueDate">Submission Deadline</label>
+                        <input type="date" id="hwDueDate">
+                        <div class="error-msg" id="hwDueDateErr">Please choose a deadline.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="hwFile">Upload Assignment File (.pdf, .docx)</label>
+                        <input type="file" id="hwFile">
+                        <div class="error-msg" id="hwFileErr">Please upload a valid assignment file.</div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="hwInstructions">Instructions / Topics Covered</label>
+                        <textarea id="hwInstructions" rows="4" placeholder="Enter assignment guidelines or reference details..."></textarea>
+                        <div class="error-msg" id="hwInstructionsErr">Please provide structured instructions.</div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Publish Homework</button>
+            </form>
+        </div>
+
+        <!-- Results Content -->
+        <div id="results" class="tab-content">
+            <h2>Academic Marks Entry</h2>
+            <form id="resultsForm" onsubmit="return validateResults(event)">
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label for="resClass">Class</label>
+                        <select id="resClass" name="resClass">
+                            <option value="">-- Choose Class --</option>
+                            <option value="Grade 10-A">Grade 10-A</option>
+                            <option value="Grade 10-B">Grade 10-B</option>
+                            <option value="Grade 10-C">Grade 10-C</option>
+                        </select>
+                        <div class="error-msg" id="resClassErr">Please select a class.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resExam">Exam Term</label>
+                        <select id="resExam" name="resExam">
+                            <option value="">-- Choose Exam --</option>
+                            <option value="MST-1">Mid-Semester Test 1</option>
+                            <option value="MST-2">Mid-Semester Test 2</option>
+                            <option value="End-Sem">End-Semester Evaluation</option>
+                        </select>
+                        <div class="error-msg" id="resExamErr">Please specify the exam term.</div>
+                    </div>
+                </div>
+
+                <h3>Student Marks Sheets</h3>
+                <div class="table-container" style="margin-bottom: 25px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Name</th>
+                                <th>Marks Obtained (Max: 100)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>UE253101</td><td>Aarav Sharma</td><td><input type="number" class="marks-input" id="marks_UE253101" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253101">Must be 0-100</div></td></tr>
+                            <tr><td>UE253102</td><td>Vivaan Gupta</td><td><input type="number" class="marks-input" id="marks_UE253102" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253102">Must be 0-100</div></td></tr>
+                            <tr><td>UE253103</td><td>Aditya Mehta</td><td><input type="number" class="marks-input" id="marks_UE253103" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253103">Must be 0-100</div></td></tr>
+                            <tr><td>UE253104</td><td>Krishna Verma</td><td><input type="number" class="marks-input" id="marks_UE253104" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253104">Must be 0-100</div></td></tr>
+                            <tr><td>UE253105</td><td>Arjun Kapoor</td><td><input type="number" class="marks-input" id="marks_UE253105" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253105">Must be 0-100</div></td></tr>
+                            <tr><td>UE253106</td><td>Rohan Malhotra</td><td><input type="number" class="marks-input" id="marks_UE253106" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253106">Must be 0-100</div></td></tr>
+                            <tr><td>UE253107</td><td>Ishaan Khanna</td><td><input type="number" class="marks-input" id="marks_UE253107" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253107">Must be 0-100</div></td></tr>
+                            <tr><td>UE253108</td><td>Kabir Singh</td><td><input type="number" class="marks-input" id="marks_UE253108" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253108">Must be 0-100</div></td></tr>
+                            <tr><td>UE253109</td><td>Atharv Joshi</td><td><input type="number" class="marks-input" id="marks_UE253109" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253109">Must be 0-100</div></td></tr>
+                            <tr><td>UE253110</td><td>Dev Patel</td><td><input type="number" class="marks-input" id="marks_UE253110" min="0" max="100" placeholder="0-100"><div class="error-msg" id="err_UE253110">Must be 0-100</div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="submit-btn">Save & Upload Grades</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Set date configuration constraints
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const attDateInput = document.getElementById('attDate');
+            if(attDateInput) {
+                attDateInput.max = today;
+                attDateInput.value = today;
+            }
+        });
+
+        // Fixed inline click event binding tracker
+        function switchTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function showError(id, message) {
+            const errEl = document.getElementById(id);
+            if(errEl) {
+                errEl.innerText = message;
+                errEl.style.display = 'block';
+            }
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-msg').forEach(err => err.style.display = 'none');
+        }
+
+        // Attendance Form Submission Handler
+        function validateAttendance(event) {
+            event.preventDefault();
+            clearErrors();
+            let isValid = true;
+
+            if (!document.getElementById('attClass').value) {
+                showError('attClassErr', 'Please select a class for attendance entry.');
+                isValid = false;
+            }
+            if (!document.getElementById('attDate').value) {
+                showError('attDateErr', 'Please select a valid date.');
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Attendance records configured and logged successfully!');
+                document.getElementById('attClass').value = "";
+            }
+            return isValid;
+        }
+
+        // Homework Form Submission Handler
+        function validateHomework(event) {
+            event.preventDefault();
+            clearErrors();
+            let isValid = true;
+
+            if (!document.getElementById('hwClass').value) { showError('hwClassErr', 'Target classroom allocation required.'); isValid = false; }
+            if (!document.getElementById('hwSubject').value.trim()) { showError('hwSubjectErr', 'Subject header label cannot remain empty.'); isValid = false; }
+            if (!document.getElementById('hwDueDate').value) { showError('hwDueDateErr', 'Set a final validation cutoff deadline.'); isValid = false; }
+            if (!document.getElementById('hwFile').value) { showError('hwFileErr', 'Please upload a reference assignment asset.'); isValid = false; }
+            if (!document.getElementById('hwInstructions').value.trim()) { showError('hwInstructionsErr', 'Assignment instructions required.'); isValid = false; }
+
+            if (isValid) {
+                alert('Homework files successfully pushed to Student Infrastructure!');
+                document.getElementById('homeworkForm').reset();
+            }
+            return isValid;
+        }
+
+        // Performance Metrics Marks Submission Handler
+        function validateResults(event) {
+            event.preventDefault();
+            clearErrors();
+            let isValid = true;
+
+            if (!document.getElementById('resClass').value) { showError('resClassErr', 'Select a target student evaluation group.'); isValid = false; }
+            if (!document.getElementById('resExam').value) { showError('resExamErr', 'Select an exam evaluation criteria.'); isValid = false; }
+
+            const studentIds = ['UE253101', 'UE253102', 'UE253103', 'UE253104', 'UE253105', 'UE253106', 'UE253107', 'UE253108', 'UE253109', 'UE253110'];
+            
+            studentIds.forEach(id => {
+                const inputEl = document.getElementById(`marks_${id}`);
+                const score = inputEl.value.trim();
+
+                if (score === "") {
+                    showError(`err_${id}`, 'Required.');
+                    isValid = false;
+                } else {
+                    const numScore = Number(score);
+                    if (isNaN(numScore) || numScore < 0 || numScore > 100) {
+                        showError(`err_${id}`, 'Range: 0-100.');
+                        isValid = false;
+                    }
+                }
+            });
+
+            if (isValid) {
+                alert('Performance metrics successfully updated and uploaded!');
+                document.getElementById('resultsForm').reset();
+            }
+            return isValid;
+        }
+    </script>
+</body>
+</html>

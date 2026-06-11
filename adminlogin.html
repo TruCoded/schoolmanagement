@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal</title>
+    <style>
+        /* Base Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            
+            /* Blends the premium dark gold overlay on top of the background image */
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                        url('slider01 copy.jpg');
+            
+            /* Background optimization rules */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Container & Card Styling (Glassmorphism Base) */
+        .portal-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08); /* Semi-transparent white dark base */
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(12px); /* Frosted glass effect */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25); /* Subtle Gold Border */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+            transition: max-width 0.4s ease;
+        }
+
+        /* Expanded State for Admin Dashboard View */
+        .portal-container.dashboard-mode {
+            max-width: 600px;
+            background: rgba(20, 20, 20, 0.85); /* Slightly darker backing for data crispness */
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        /* Header Styling */
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h2 {
+            color: #d4af37; /* Metallic Premium Gold */
+            font-size: 2rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        /* Form Controls */
+        .input-group {
+            margin-bottom: 24px;
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #d4af37; /* Gold theme label */
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: #d4af37; /* Golden border on focus */
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Error Message Area */
+        .error-message {
+            color: #ff4d4d;
+            font-size: 0.85rem;
+            margin-top: -12px;
+            margin-bottom: 16px;
+            text-align: left;
+            min-height: 18px;
+            font-weight: 500;
+        }
+
+        /* Golden Button Styling */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            opacity: 0.95;
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Footer Links */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .login-footer a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+            color: #f2d472;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        /* --- Dynamic Dashboard Layout Styling --- */
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard-layout {
+            animation: fadeIn 0.5s ease forwards;
+            text-align: left;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .profile-item {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ffffff;
+        }
+
+        .profile-item strong {
+            color: #d4af37;
+        }
+
+        .logout-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: #d43f3f;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="portal-container" id="portalContainer">
+        <div id="loginView">
+            <div class="login-header">
+                <h2>Admin Portal</h2>
+                <p>Please enter your credentials to manage records</p>
+            </div>
+
+            <form id="adminLoginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" autocomplete="off" placeholder="Enter Admin Username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+
+            <div class="login-footer">
+                <a href="#">Trouble signing in?</a>
+                <div class="footer-links">
+                    <a href="register.html">Register new account</a>
+                    <a href="#">Forgot Password</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboardView" class="dashboard-layout hidden">
+            <div class="logout-container">
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+            <div class="login-header" style="text-align: left; margin-bottom: 15px;">
+                <h2 id="welcomeHeading">Welcome, Admin</h2>
+                <p>Administrative Control Panel &bull; Institutional Management Network</p>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="profile-item"><strong>Admin ID Name:</strong> <span id="dashName"></span></div>
+                <div class="profile-item"><strong>Security Class:</strong> <span>Super Administrator</span></div>
+                <div class="profile-item"><strong>System Status:</strong> <span style="color: #2ed573; font-weight: bold;">Active</span></div>
+                <div class="profile-item"><strong>Access Token:</strong> <span style="font-family: monospace; color: #a4b0be;">Session_Live_Verified</span></div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: center;">
+                <button class="btn-submit" onclick="window.location.href='ULTIMATE_School_Admin_Dashboard.html'">Proceed to Full Dashboard</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Array of 5 Admin Objects 
+        // Available Usernames: aarav, rohit, ananya, rahul, priya
+        // Corresponding Passwords: 123, 456, 789, 111, 222
+        const administrators = [
+            { user: "aarav",  pass: "123" },
+            { user: "rohit",  pass: "456" },
+            { user: "ananya", pass: "789" },
+            { user: "rahul",  pass: "111" },
+            { user: "priya",  pass: "222" }
+        ];
+
+        const portalContainer = document.getElementById('portalContainer');
+        const loginView = document.getElementById('loginView');
+        const dashboardView = document.getElementById('dashboardView');
+
+        // Logic for handling the form submission
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const userInp = document.getElementById('username').value.trim().toLowerCase();
+            const passInp = document.getElementById('password').value.trim();
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = "";
+
+            const isValidAdmin = administrators.some(admin => admin.user === userInp && admin.pass === passInp);
+
+            if (isValidAdmin) {
+                localStorage.setItem('currentAdmin', userInp);
+                
+                const formattedName = userInp.charAt(0).toUpperCase() + userInp.slice(1);
+                document.getElementById('welcomeHeading').textContent = `Welcome, ${formattedName}`;
+                document.getElementById('dashName').textContent = formattedName;
+
+                loginView.classList.add('hidden');
+                portalContainer.classList.add('dashboard-mode');
+                dashboardView.classList.remove('hidden');
+                
+                // Redirect with username in URL for visibility as requested
+                setTimeout(() => {
+                    window.location.href = `ULTIMATE_School_Admin_Dashboard.html?username=${encodeURIComponent(userInp)}`;
+                }, 2000);
+            } else {
+                errorElement.textContent = "Invalid Username or Password! Please try again.";
+            }
+        });
+
+        // Logout Reset Logic Routing
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentAdmin');
+            dashboardView.classList.add('hidden');
+            portalContainer.classList.remove('dashboard-mode');
+            loginView.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

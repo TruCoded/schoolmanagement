@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Joseph's International School - Report Card Portal</title>
+    <style>
+        /* Base Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(191, 149, 63, 0.5) 0%, rgba(252, 246, 186, 0.35) 25%, rgba(179, 135, 40, 0.6) 50%, rgba(251, 245, 183, 0.35) 75%, rgba(170, 119, 28, 0.65) 100%),
+                url('slider01%20copy.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        /* Search Module Card */
+        .search-container {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .search-container h2 {
+            color: #aa771c;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #b38728;
+            box-shadow: 0 0 5px rgba(179, 135, 40, 0.35);
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #b38728 0%, #aa771c 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(170, 119, 28, 0.2);
+        }
+
+        .action-btn:hover {
+            opacity: 0.92;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Report Card Display UI */
+        .report-card-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 750px;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(170, 119, 28, 0.2);
+        }
+
+        .report-card-container::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            border: 2px solid #aa771c;
+            border-radius: 8px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .report-header {
+            text-align: center;
+            border-bottom: 2px solid #aa771c;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .report-header h1 {
+            color: #aa771c;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .report-header p {
+            color: #555;
+            font-size: 13px;
+            margin-top: 4px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Student Metadata Layout */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .meta-item {
+            font-size: 15px;
+            color: #444;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: #777;
+            display: inline-block;
+            width: 130px;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: #222;
+        }
+
+        /* Premium Marks Table Formatting */
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .marks-table th {
+            background-color: #aa771c;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .marks-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .marks-table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .bold-text {
+            font-weight: 700;
+        }
+
+        /* Academic Performance Summary Grid */
+        .summary-box {
+            background: #fdfbf7;
+            border: 1px solid rgba(179, 135, 40, 0.15);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .summary-metric {
+            text-align: center;
+            flex: 1;
+            border-right: 1px dashed rgba(179, 135, 40, 0.3);
+        }
+
+        .summary-metric:last-child {
+            border-right: none;
+        }
+
+        .metric-title {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .metric-val {
+            font-size: 22px;
+            color: #aa771c;
+            font-weight: 700;
+        }
+
+        .metric-val.pass {
+            color: #2e7d32;
+        }
+
+        /* Signatures Area */
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding: 0 10px;
+        }
+
+        .sig-block {
+            text-align: center;
+            width: 160px;
+        }
+
+        .sig-line {
+            border-top: 1px solid #999;
+            margin-bottom: 6px;
+        }
+
+        .sig-title {
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .error-msg {
+            color: #d9534f;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Student Bar Styling for Consistency */
+        .student-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 750px;
+            padding: 15px 20px;
+            background: #0a1931;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a1931, #b38728);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .student-info-nav {
+            text-align: left;
+        }
+
+        .student-name-nav {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .student-meta-nav {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .nav-actions {
+            margin-left: auto;
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fast script to hide search if already logged in -->
+    <script>
+        if (localStorage.getItem("currentStudent")) {
+            document.write('<style>#searchSection { display: none !important; }</style>');
+        }
+    </script>
+
+    <div class="student-bar" id="studentNavBar">
+        <div class="student-avatar" id="navAvatar">DS</div>
+        <div class="student-info-nav">
+            <div class="student-name-nav" id="navName">Demo Student</div>
+            <div class="student-meta-nav" id="navMeta">Grade 10-A &bull; DEMO001</div>
+        </div>
+        <div class="nav-actions">
+            <a href="student-dashboard.html" class="btn-back">← Dashboard</a>
+        </div>
+    </div>
+
+    <section class="search-container" id="searchSection">
+        <h2>Academic Progress Verification</h2>
+        <div class="search-box">
+            <input type="text" id="rollQuery" placeholder="Enter Roll Number (e.g., UE253101)">
+            <button onclick="generateReportCard()" class="action-btn">Fetch Report</button>
+        </div>
+        <div id="searchError" class="error-msg"></div>
+    </section>
+
+    <main class="report-card-container" id="reportCardBlock">
+        <header class="report-header">
+            <h1>St. Joseph's International School</h1>
+            <p>Annual Academic Progress Report - Term Evaluation</p>
+        </header>
+
+        <section class="meta-grid">
+            <div class="meta-item"><span class="meta-label">Student Name:</span><span class="meta-value"
+                    id="cardName">-</span></div>
+            <div class="meta-item"><span class="meta-label">Roll Number:</span><span class="meta-value"
+                    id="cardRoll">-</span></div>
+            <div class="meta-item"><span class="meta-label">Class Stream:</span><span class="meta-value"
+                    id="cardClass">-</span></div>
+            <div class="meta-item"><span class="meta-label">Campus City:</span><span class="meta-value"
+                    id="cardAddress">-</span></div>
+            <div class="meta-item"><span class="meta-label">Parent/Guardian:</span><span class="meta-value"
+                    id="cardParent">-</span></div>
+            <div class="meta-item"><span class="meta-label">Occupation:</span><span class="meta-value"
+                    id="cardOccupation">-</span></div>
+        </section>
+
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th>Subject Identifier</th>
+                    <th>Maximum Marks</th>
+                    <th>Minimum Passing</th>
+                    <th>Marks Obtained</th>
+                    <th>Letter Grade</th>
+                </tr>
+            </thead>
+            <tbody id="marksTableBody"></tbody>
+        </table>
+
+        <section class="summary-box">
+            <div class="summary-metric">
+                <div class="metric-title">Total Scored</div>
+                <div class="metric-val" id="sumTotal">-</div>
+            </div>
+            <div class="summary-metric">
+                <div class="metric-title">Aggregate Percentage</div>
+                <div class="metric-val" id="sumPercentage">-</div>
+            </div>
+            <div class="summary-metric">
+                <div class="metric-title">Final Status</div>
+                <div class="metric-val pass" id="sumStatus">-</div>
+            </div>
+        </section>
+
+        <footer class="signature-row">
+            <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-title">Class Teacher</div>
+            </div>
+            <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-title">Controller of Exams</div>
+            </div>
+            <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-title">Principal Seal</div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const students = {
+            "UE253101": {
+                name: "Aarav Sharma",
+                rollNumber: "UE253101",
+                class: "Grade 10-A",
+                address: "Delhi",
+                parentDetails: "Rajesh Sharma",
+                parentOccupation: "Engineer",
+                marks: { "English Core": 96, "Mathematics": 98, "Advanced Sciences": 86, "Social Studies": 89, "Information Technology": 92 }
+            },
+            "UE253102": {
+                name: "Vivaan Gupta",
+                rollNumber: "UE253102",
+                class: "Grade 10-A",
+                address: "Mumbai",
+                parentDetails: "Sanjay Gupta",
+                parentOccupation: "Businessman",
+                marks: { "English Core": 88, "Mathematics": 92, "Advanced Sciences": 90, "Social Studies": 85, "Information Technology": 94 }
+            },
+            "UE253103": {
+                name: "Aditya Mehta",
+                rollNumber: "UE253103",
+                class: "Grade 10-B",
+                address: "Pune",
+                parentDetails: "Rakesh Mehta",
+                parentOccupation: "Doctor",
+                marks: { "English Core": 91, "Mathematics": 86, "Advanced Sciences": 94, "Social Studies": 88, "Information Technology": 90 }
+            },
+            "UE253104": {
+                name: "Krishna Verma",
+                rollNumber: "UE253104",
+                class: "Grade 10-B",
+                address: "Jaipur",
+                parentDetails: "Amit Verma",
+                parentOccupation: "Teacher",
+                marks: { "English Core": 85, "Mathematics": 89, "Advanced Sciences": 87, "Social Studies": 92, "Information Technology": 86 }
+            },
+            "UE253105": {
+                name: "Arjun Kapoor",
+                rollNumber: "UE253105",
+                class: "Grade 10-A",
+                address: "Chandigarh",
+                parentDetails: "Vikas Kapoor",
+                parentOccupation: "Lawyer",
+                marks: { "English Core": 94, "Mathematics": 95, "Advanced Sciences": 92, "Social Studies": 90, "Information Technology": 98 }
+            },
+            "UE253106": {
+                name: "Rohan Malhotra",
+                rollNumber: "UE253106",
+                class: "Grade 10-C",
+                address: "Lucknow",
+                parentDetails: "Suresh Malhotra",
+                parentOccupation: "Bank Manager",
+                marks: { "English Core": 87, "Mathematics": 84, "Advanced Sciences": 89, "Social Studies": 86, "Information Technology": 91 }
+            },
+            "UE253107": {
+                name: "Ishaan Khanna",
+                rollNumber: "UE253107",
+                class: "Grade 10-C",
+                address: "Bhopal",
+                parentDetails: "Anil Khanna",
+                parentOccupation: "Architect",
+                marks: { "English Core": 90, "Mathematics": 93, "Advanced Sciences": 85, "Social Studies": 87, "Information Technology": 89 }
+            },
+            "UE253108": {
+                name: "Kabir Singh",
+                rollNumber: "UE253108",
+                class: "Grade 10-B",
+                address: "Indore",
+                parentDetails: "Manoj Singh",
+                parentOccupation: "Police Officer",
+                marks: { "English Core": 93, "Mathematics": 91, "Advanced Sciences": 96, "Social Studies": 94, "Information Technology": 95 }
+            },
+            "UE253109": {
+                name: "Atharv Joshi",
+                rollNumber: "UE253109",
+                class: "Grade 10-A",
+                address: "Nagpur",
+                parentDetails: "Deepak Joshi",
+                parentOccupation: "Professor",
+                marks: { "English Core": 89, "Mathematics": 87, "Advanced Sciences": 91, "Social Studies": 93, "Information Technology": 88 }
+            },
+            "UE253110": {
+                name: "Dev Patel",
+                rollNumber: "UE253110",
+                class: "Grade 10-C",
+                address: "Ahmedabad",
+                parentDetails: "Ketan Patel",
+                parentOccupation: "Chartered Accountant",
+                marks: { "English Core": 95, "Mathematics": 97, "Advanced Sciences": 93, "Social Studies": 91, "Information Technology": 96 }
+            }
+        };
+
+        function computeGrade(score) {
+            if (score >= 90) return "A+";
+            if (score >= 80) return "A";
+            if (score >= 70) return "B+";
+            if (score >= 60) return "B";
+            return "C";
+        }
+
+        function generateReportCard() {
+            const targetId = document.getElementById('rollQuery').value.trim().toUpperCase();
+            const errorArea = document.getElementById('searchError');
+            const cardBlock = document.getElementById('reportCardBlock');
+
+            errorArea.textContent = "";
+            cardBlock.style.display = "none";
+
+            if (!students.hasOwnProperty(targetId)) {
+                errorArea.textContent = "Error: Provided Roll Number is not found in the school database.";
+                return;
+            }
+
+            const currentProfile = students[targetId];
+            const activePerformanceData = currentProfile.marks;
+
+            document.getElementById('cardName').textContent = currentProfile.name;
+            document.getElementById('cardRoll').textContent = currentProfile.rollNumber;
+            document.getElementById('cardClass').textContent = currentProfile.class;
+            document.getElementById('cardAddress').textContent = currentProfile.address;
+            document.getElementById('cardParent').textContent = currentProfile.parentDetails;
+            document.getElementById('cardOccupation').textContent = currentProfile.parentOccupation;
+
+            const listContainer = document.getElementById('marksTableBody');
+            listContainer.innerHTML = "";
+
+            let integratedScorePool = 0;
+            let subjectCount = 0;
+
+            for (const [subject, score] of Object.entries(activePerformanceData)) {
+                integratedScorePool += score;
+                subjectCount++;
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${subject}</td>
+                    <td>100</td>
+                    <td>33</td>
+                    <td class="bold-text">${score}</td>
+                    <td class="bold-text" style="color: #aa771c;">${computeGrade(score)}</td>
+                `;
+                listContainer.appendChild(newRow);
+            }
+
+            const combinedMaxPotential = subjectCount * 100;
+            const absolutePercentageValue = (integratedScorePool / combinedMaxPotential) * 100;
+
+            document.getElementById('sumTotal').textContent = `${integratedScorePool} / ${combinedMaxPotential}`;
+            document.getElementById('sumPercentage').textContent = absolutePercentageValue.toFixed(2) + "%";
+            document.getElementById('sumStatus').textContent = "PROMOTED";
+
+            cardBlock.style.display = "block";
+        }
+
+        // Auto-load Logic for Logged-in Students
+        const loggedRoll = localStorage.getItem("currentStudent");
+        if (loggedRoll) {
+            document.getElementById('rollQuery').value = loggedRoll;
+            generateReportCard();
+
+            // Populate Student Bar
+            const student = students[loggedRoll.toUpperCase()];
+            if (student) {
+                document.getElementById('navName').textContent = student.name;
+                document.getElementById('navMeta').textContent = `${student.class} • ${student.rollNumber}`;
+                const initials = student.name.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase();
+                document.getElementById('navAvatar').textContent = initials;
+            }
+        } else {
+            // If not logged in, ensure student bar shows generic or is hidden
+            document.getElementById('studentNavBar').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>
