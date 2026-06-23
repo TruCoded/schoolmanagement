@@ -284,8 +284,8 @@
         const dashboardView = document.getElementById('dashboardView');
 
         // Logic for handling the form submission
-        document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
-            e.preventDefault(); 
+        document.getElementById('studentLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
 
             const rollNoInput = document.getElementById('studentId').value.trim();
             const passwordInput = document.getElementById('password').value.trim();
@@ -298,7 +298,7 @@
             if (activeStudent && passwordInput === activeStudent.dob) {
                 // Store in uppercase to ensure consistent lookup in subsequent pages
                 localStorage.setItem('currentStudent', rollNoInput.toUpperCase());
-                
+
                 // Redirect with username in URL for visibility as requested
                 window.location.href = 'student-dashboard.html?studentId=' + encodeURIComponent(rollNoInput.toUpperCase());
             } else {
