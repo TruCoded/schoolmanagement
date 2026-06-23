@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        /* Base Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;-
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px; /* Allows smooth scrolling on mobile devices */
+            
+            /* Blends a premium golden gradient overlay over your campus background image */
+            background: linear-gradient(135deg, rgba(191, 149, 63, 0.5) 0%, rgba(252, 246, 186, 0.35) 25%, rgba(179, 135, 40, 0.6) 50%, rgba(251, 245, 183, 0.35) 75%, rgba(170, 119, 28, 0.65) 100%), 
+                        url('slider01 copy.jpg');
+            
+            /* Background optimization rules */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        /* Container & Card Styling */
+        .container {
+            background: rgba(255, 255, 255, 0.93); /* Opaque base for maximum text contrast */
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 550px; /* Slightly wider layout to handle split input groups beautifully */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px); /* High-end frosted glass effect */
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            color: #aa771c; /* Dark Premium Gold */
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Form Grid Layout */
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .input-group {
+            flex: 1;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* Premium Form Controls */
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            background-color: #ffffff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        textarea {
+            resize: vertical;
+        }   
+        /* Focus State Interactions */
+        input:focus, select:focus, textarea:focus {
+            border-color: #b38728; /* Golden highlight outline */
+            box-shadow: 0 0 5px rgba(179, 135, 40, 0.35);
+        }
+
+        /* Golden Submit Button Styling */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #b38728 0%, #aa771c 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(170, 119, 28, 0.25);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.92;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+<main class="container">
+
+    <h1>Student Registration Form</h1>
+
+    <form id="registrationForm">
+
+        <div class="input-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" name="student_name" placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group">
+                <label for="fatherName">Father's Name</label>
+                <input type="text" id="fatherName" name="father_name" placeholder="Father's full name" required>
+            </div>
+            <div class="input-group">
+                <label for="motherName">Mother's Name</label>
+                <input type="text" id="motherName" name="mother_name" placeholder="Mother's full name" required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="address">Permanent Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your full residential address" required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label for="aadhaar">Aadhaar Number</label>
+            <input type="text"
+                   id="aadhaar"
+                   name="aadhaar"
+                   pattern="[0-9]{12}"
+                   maxlength="12"
+                   placeholder="Enter 12-digit Aadhaar number"
+                   required>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group">
+                <label for="desiredClass">Desired Class</label>
+                <select id="desiredClass" name="desired_class" required>
+                    <option value="" disabled selected>Select Class</option>
+                    <option>Class 1</option>
+                    <option>Class 2</option>
+                    <option>Class 3</option>
+                    <option>Class 4</option>
+                    <option>Class 5</option>
+                    <option>Class 6</option>
+                    <option>Class 7</option>
+                    <option>Class 8</option>
+                    <option>Class 9</option>
+                    <option>Class 10</option>
+                    <option>Class 11</option>
+                    <option>Class 12</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="percentage">Previous Class %</label>
+                <input type="number"
+                       id="percentage"
+                       name="percentage"
+                       step="0.01"
+                       min="0"
+                       max="100"
+                       placeholder="e.g. 92.40"
+                       required>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Registration
+        </button>
+
+    </form>
+
+</main>
+
+<script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Form submission behavior logic
+        alert("Registration details submitted successfully!");
+        this.reset();
+    });
+</script>
+
+</body>
+</html>

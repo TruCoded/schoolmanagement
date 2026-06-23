@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(
+        135deg,
+        rgba(191,149,63,0.45) 0%,
+        rgba(252,246,186,0.30) 25%,
+        rgba(179,135,40,0.55) 50%,
+        rgba(251,245,183,0.30) 75%,
+        rgba(170,119,28,0.60) 100%
+    ),
+    url('slider01 copy.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* Navigation */
+.navbar{
+    background:rgba(255,255,255,0.15);
+    background:rgba(10,25,49,0.55);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.12);
+    padding:16px 32px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.25);
+}
+
+.student-bar{
+    display:flex;
+    flex-direction:column;
+    color:white;
+}
+
+.student-name{
+    font-size:15px;
+    font-weight:600;
+}
+
+.student-meta{
+    font-size:12px;
+    opacity:0.85;
+    margin-top:2px;
+}
+
+.student-profile-nav{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.student-avatar{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0a1931,#b38728);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:600;
+    font-size:14px;
+}
+
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    font-weight:500;
+    padding:8px 12px;
+    border-radius:6px;
+    border:1px solid transparent;
+    transition:0.2s;
+}
+
+.nav-links a:hover{
+    background:rgba(255,255,255,0.12);
+    border-color:rgba(255,255,255,0.18);
+}
+
+/* Container */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:35px auto;
+}
+
+/* Welcome Section */
+.welcome-card{
+    background:rgba(255,255,255,0.92);
+    border:1px solid rgba(255,255,255,0.45);
+    border-top:4px solid #0a1931;
+    padding:26px 30px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px rgba(0,0,0,0.12);
+    margin-bottom:25px;
+}
+
+.welcome-card h1{
+    color:#0a1931;
+    margin-bottom:8px;
+    font-size:28px;
+}
+
+.welcome-card p{
+    color:#666;
+    font-size:15px;
+}
+
+/* Statistics */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.92);
+    border:1px solid rgba(255,255,255,0.45);
+    border-top:3px solid rgba(10,25,49,0.18);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.10);
+    transition:0.2s;
+}
+
+.stat-card:hover{
+    transform:translateY(-2px);
+}
+
+.stat-card h2{
+    color:#0a1931;
+    font-size:32px;
+}
+
+.stat-card p{
+    color:#666;
+    margin-top:5px;
+}
+
+/* Section Title */
+.section-title{
+    color:#0a1931;
+    margin-bottom:16px;
+    font-size:24px;
+    font-weight:1500;
+
+}
+
+/* Subject Cards */
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.subject-card{
+    background:rgba(255,255,255,0.92);
+    border:1px solid rgba(255,255,255,0.45);
+    border-top:3px solid rgba(10,25,49,0.18);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.10);
+}
+
+.subject-header{
+    background:#0a1931;
+    color:white;
+    padding:15px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.homework{
+    padding:15px;
+}
+
+.task{
+    border:1px solid #ececec;
+    border-radius:10px;
+    background:white;
+    padding:15px;
+    margin-bottom:12px;
+}
+
+.task h4{
+    color:#0a1931;
+    margin-bottom:5px;
+}
+
+.task p{
+    color:#555;
+    margin:4px 0;
+}
+
+.status{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+    margin-top:8px;
+}
+
+.pending{
+    background:#b38728;
+}
+
+.completed{
+    background:#7a5a16;
+}
+
+/* Assignment Table */
+.assignment-box{
+    margin-top:35px;
+    background:rgba(255,255,255,0.92);
+    border:1px solid rgba(255,255,255,0.45);
+    border-top:4px solid #0a1931;
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.10);
+}
+
+.assignment-title{
+    background:#0a1931;
+    color:white;
+    padding:18px;
+    font-size:20px;
+    font-weight:600;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+th{
+    background:#f8f8f8;
+    color:#0a1931;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #ececec;
+}
+
+tr:hover{
+    background:#f8f8f8;
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:12px;
+        text-align:center;
+    }
+
+    .nav-links a{
+        margin:0 6px;
+    }
+
+    .container{
+        width:95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="student-profile-nav">
+
+        <div class="student-avatar" id="studentAvatarNav">
+            DS
+        </div>
+
+        <div class="student-bar">
+            <span class="student-name" id="studentNameNav">Loading...</span>
+            <span class="student-meta" id="studentMetaNav"></span>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="student-dashboard.html">Dashboard</a>
+        <a href="homework.html">Homework</a>
+        <a href="reportcard.html">Results</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="welcome-card">
+        <h1>Homework Dashboard</h1>
+        <p>Track all homework assignments and submission status.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>24</h2>
+            <p>Total Homework</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>15</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>9</h2>
+            <p>Completed</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Subject Wise Homework</h2>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+            <div class="subject-header">Mathematics</div>
+            <div class="homework">
+                <div class="task">
+                    <h4>Algebra Assignment</h4>
+                    <p>Chapter 5 Exercise 5.1</p>
+                    <p>Due Date: 15 June 2026</p>
+                    <span class="status pending">Pending</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-header">English</div>
+            <div class="homework">
+                <div class="task">
+                    <h4>Essay Writing</h4>
+                    <p>Importance of Education</p>
+                    <p>Due Date: 14 June 2026</p>
+                    <span class="status completed">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-header">Science</div>
+            <div class="homework">
+                <div class="task">
+                    <h4>Physics Project</h4>
+                    <p>Renewable Energy Model</p>
+                    <p>Due Date: 18 June 2026</p>
+                    <span class="status pending">Pending</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-header">Computer Science</div>
+            <div class="homework">
+                <div class="task">
+                    <h4>HTML Website Project</h4>
+                    <p>Create Student Portfolio</p>
+                    <p>Due Date: 20 June 2026</p>
+                    <span class="status pending">Pending</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="assignment-box">
+        <div class="assignment-title">
+            Assignment Details
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Assignment</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>HW001</td>
+                <td>Mathematics</td>
+                <td>Algebra Assignment</td>
+                <td>15 June 2026</td>
+                <td>Pending</td>
+            </tr>
+
+            <tr>
+                <td>HW002</td>
+                <td>English</td>
+                <td>Essay Writing</td>
+                <td>14 June 2026</td>
+                <td>Completed</td>
+            </tr>
+
+            <tr>
+                <td>HW003</td>
+                <td>Science</td>
+                <td>Physics Project</td>
+                <td>18 June 2026</td>
+                <td>Pending</td>
+            </tr>
+
+            <tr>
+                <td>HW004</td>
+                <td>Computer Science</td>
+                <td>HTML Website Project</td>
+                <td>20 June 2026</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+<script src="students.js"></script>
+<script>
+
+const rollNo = localStorage.getItem("currentStudent");
+
+if(typeof students !== "undefined" && rollNo && students[rollNo]){
+
+    const student = students[rollNo];
+
+    const initials = student.name
+    .split(" ")
+    .map(word => word[0])
+    .join("")
+    .substring(0,2)
+    .toUpperCase();
+
+    document.getElementById("studentAvatarNav").textContent = initials;
+
+    document.getElementById("studentNameNav").textContent = student.name;
+    document.getElementById("studentMetaNav").textContent = `${student.class} • ${student.rollNumber}`;
+
+}else{
+
+    document.getElementById("studentAvatarNav").textContent = "DS";
+
+    document.getElementById("studentNameNav").textContent = "Demo Student";
+    document.getElementById("studentMetaNav").textContent = "Grade 10-A • DEMO001";
+}
+
+</script>

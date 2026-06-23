@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login Portal</title>
+    <style>
+        /* Base Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            
+            /* Blends the premium golden gradient overlay on top of the campus background image */
+            background: linear-gradient(135deg, rgba(191, 149, 63, 0.45) 0%, rgba(252, 246, 186, 0.3) 25%, rgba(179, 135, 40, 0.55) 50%, rgba(251, 245, 183, 0.3) 75%, rgba(170, 119, 28, 0.6) 100%), 
+                        url('slider01 copy.jpg');
+            
+            /* Background optimization rules */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        /* Container & Card Styling */
+        .portal-container {
+            background: rgba(255, 255, 255, 0.92); /* Opaque white base for text crispness */
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            /* Stronger shadow to make the form pop away from the complex image background */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px); /* Frosted glass effect */
+            -webkit-backdrop-filter: blur(12px);
+            transition: max-width 0.4s ease;
+        }
+
+        /* Expanded State for Student Dashboard View */
+        .portal-container.dashboard-mode {
+            max-width: 600px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: #aa771c; /* Dark Golden Text */
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Form Controls */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #b38728; /* Golden border on focus */
+            box-shadow: 0 0 5px rgba(179, 135, 40, 0.3);
+        }
+
+        /* Error Message Area */
+        .error-message {
+            color: #d9534f;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            min-height: 18px;
+            font-weight: 500;
+        }
+
+        /* Golden Button Styling */
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #b38728 0%, #aa771c 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(170, 119, 28, 0.2);
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer Links */
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .login-footer a {
+            color: #aa771c;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+            color: #b38728;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        /* --- Dynamic Dashboard Layout Styling --- */
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard-layout {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .profile-item {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .profile-item strong {
+            color: #aa771c;
+        }
+
+        .logout-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: #d9534f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: #c9302c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="portal-container" id="portalContainer">
+        <div id="loginView">
+            <div class="login-header">
+                <h2>Student Portal</h2>
+                <p>Sign in to access your personal dashboard</p>
+            </div>
+
+            <form id="studentLoginForm">
+                <div class="input-group">
+                    <label for="studentId">Username / Roll Number</label>
+                    <input type="text" id="studentId" placeholder="e.g. UE253101" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+
+                <button type="submit" class="btn-submit">Log In</button>
+            </form>
+
+            <div class="login-footer">
+                <a href="#">Trouble signing in?</a>
+                <div class="footer-links">
+                    <a href="#">Register new account</a>
+                    <a href="#">Forgot Password</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboardView" class="dashboard-layout hidden">
+            <div class="logout-container">
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+            <div class="login-header" style="text-align: left; margin-bottom: 15px;">
+                <h2 id="welcomeHeading">Welcome, Student</h2>
+                <p>Academic Profile Verified &bull; Student Information Network</p>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="profile-item"><strong>Student Name:</strong> <span id="dashName"></span></div>
+                <div class="profile-item"><strong>Roll Number:</strong> <span id="dashRoll"></span></div>
+                <div class="profile-item"><strong>Assigned Class:</strong> <span id="dashClass"></span></div>
+                <div class="profile-item"><strong>Location Address:</strong> <span id="dashAddress"></span></div>
+                <div class="profile-item"><strong>Parent Details:</strong> <span id="dashParent"></span></div>
+                <div class="profile-item"><strong>Parent Occupation:</strong> <span id="dashOccupation"></span></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Implemented Student Database Object Array
+        const students = {
+            "UE253101": {
+                name: "Aarav Sharma",
+                rollNumber: "UE253101",
+                class: "Grade 10-A",
+                address: "Delhi",
+                parentDetails: "Rajesh Sharma",
+                parentOccupation: "Engineer"
+            },
+            "UE253102": {
+                name: "Vivaan Gupta",
+                rollNumber: "UE253102",
+                class: "Grade 10-A",
+                address: "Mumbai",
+                parentDetails: "Sanjay Gupta",
+                parentOccupation: "Businessman"
+            },
+            "UE253103": {
+                name: "Aditya Mehta",
+                rollNumber: "UE253103",
+                class: "Grade 10-B",
+                address: "Pune",
+                parentDetails: "Rakesh Mehta",
+                parentOccupation: "Doctor"
+            },
+            "UE253104": {
+                name: "Krishna Verma",
+                rollNumber: "UE253104",
+                class: "Grade 10-B",
+                address: "Jaipur",
+                parentDetails: "Amit Verma",
+                parentOccupation: "Teacher"
+            },
+            "UE253105": {
+                name: "Arjun Kapoor",
+                rollNumber: "UE253105",
+                class: "Grade 10-A",
+                address: "Chandigarh",
+                parentDetails: "Vikas Kapoor",
+                parentOccupation: "Lawyer"
+            },
+            "UE253106": {
+                name: "Rohan Malhotra",
+                rollNumber: "UE253106",
+                class: "Grade 10-C",
+                address: "Lucknow",
+                parentDetails: "Suresh Malhotra",
+                parentOccupation: "Bank Manager"
+            },
+            "UE253107": {
+                name: "Ishaan Khanna",
+                rollNumber: "UE253107",
+                class: "Grade 10-C",
+                address: "Bhopal",
+                parentDetails: "Anil Khanna",
+                parentOccupation: "Architect"
+            },
+            "UE253108": {
+                name: "Kabir Singh",
+                rollNumber: "UE253108",
+                class: "Grade 10-B",
+                address: "Indore",
+                parentDetails: "Manoj Singh",
+                parentOccupation: "Police Officer"
+            },
+            "UE253109": {
+                name: "Atharv Joshi",
+                rollNumber: "UE253109",
+                class: "Grade 10-A",
+                address: "Nagpur",
+                parentDetails: "Deepak Joshi",
+                parentOccupation: "Professor"
+            },
+            "UE253110": {
+                name: "Dev Patel",
+                rollNumber: "UE253110",
+                class: "Grade 10-C",
+                address: "Ahmedabad",
+                parentDetails: "Ketan Patel",
+                parentOccupation: "Chartered Accountant"
+            }
+        };
+
+        const portalContainer = document.getElementById('portalContainer');
+        const loginView = document.getElementById('loginView');
+        const dashboardView = document.getElementById('dashboardView');
+
+        // Form Login Submission Check Logic
+        document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const rollNoInput = document.getElementById('studentId').value.trim();
+            const passwordInput = document.getElementById('password').value.trim();
+            const errorElement = document.getElementById('errorMessage');
+
+            errorElement.textContent = "";
+
+            // Check if student exists in database and password is correct
+            if (students[rollNoInput] && passwordInput === "08032007") {
+                const activeStudent = students[rollNoInput];
+
+                // Inject student details into UI Elements
+                document.getElementById('welcomeHeading').textContent = `Welcome, ${activeStudent.name}`;
+                document.getElementById('dashName').textContent = activeStudent.name;
+                document.getElementById('dashRoll').textContent = activeStudent.rollNumber;
+                document.getElementById('dashClass').textContent = activeStudent.class;
+                document.getElementById('dashAddress').textContent = activeStudent.address;
+                document.getElementById('dashParent').textContent = activeStudent.parentDetails;
+                document.getElementById('dashOccupation').textContent = activeStudent.parentOccupation;
+
+                // Adjust Layout state views smoothly
+                loginView.classList.add('hidden');
+                portalContainer.classList.add('dashboard-mode');
+                dashboardView.classList.remove('hidden');
+                this.reset();
+            } else {
+                errorElement.textContent = "Invalid Roll Number or Password. Please try again.";
+            }
+        });
+
+        // Logout Reset Logic Routing
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            dashboardView.classList.add('hidden');
+            portalContainer.classList.remove('dashboard-mode');
+            loginView.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
+
+```

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(191,149,63,0.45) 0%,
+        rgba(252,246,186,0.30) 25%,
+        rgba(179,135,40,0.55) 50%,
+        rgba(251,245,183,0.30) 75%,
+        rgba(170,119,28,0.60) 100%
+    ),
+    url('slider01 copy.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    padding:25px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.navbar{
+
+    background:rgba(10,25,49,0.55);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    border-radius:12px;
+
+    padding:16px 25px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.student-nav{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+
+    width:48px;
+    height:48px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#0a1931,#b38728);
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:600;
+}
+
+.student-text{
+    color:white;
+}
+
+.student-name{
+    font-weight:600;
+    font-size:15px;
+}
+
+.student-meta{
+    font-size:12px;
+    color:rgba(255,255,255,0.75);
+}
+
+.nav-links a{
+
+    color:rgba(255,255,255,0.9);
+
+    text-decoration:none;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    margin-left:10px;
+}
+
+.nav-links a:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+.profile-card{
+
+    background:rgba(255,255,255,0.92);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.45);
+    border-top:4px solid #0a1931;
+
+    border-radius:12px;
+
+    padding:35px;
+
+    box-shadow:
+    0 8px 24px rgba(0,0,0,0.12);
+}
+
+.profile-header{
+    margin-bottom:25px;
+}
+
+.profile-header h1{
+    color:#0a1931;
+    margin-bottom:6px;
+}
+
+.profile-header p{
+    color:#666;
+}
+
+.details-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.details-table tr{
+    border-bottom:1px solid rgba(10,25,49,0.08);
+}
+
+.details-table td{
+    padding:16px;
+}
+
+.details-table td:first-child{
+    width:250px;
+    font-weight:600;
+    color:#0a1931;
+}
+
+.details-table td:last-child{
+    color:#666;
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        text-align:center;
+    }
+
+    .details-table td{
+        display:block;
+        width:100%;
+        padding:10px;
+    }
+
+    .details-table td:first-child{
+        font-weight:700;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="navbar">
+
+        <div class="student-nav">
+
+            <div class="avatar" id="avatar">
+                DS
+            </div>
+
+            <div class="student-text">
+
+                <div class="student-name" id="navName">
+                    Demo Student
+                </div>
+
+                <div class="student-meta" id="navMeta">
+                    Grade 10-A • DEMO001
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="student-dashboard.html">Dashboard</a>
+            <a href="homework.html">Homework</a>
+            <a href="reportcard.html">Results</a>
+
+        </div>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <h1>Student Profile</h1>
+
+            <p>
+                Personal and family information.
+            </p>
+
+        </div>
+
+        <table class="details-table">
+
+            <tr>
+                <td>Name</td>
+                <td id="name"></td>
+            </tr>
+
+            <tr>
+                <td>Roll Number</td>
+                <td id="rollNumber"></td>
+            </tr>
+
+            <tr>
+                <td>Date of Birth</td>
+                <td id="dob"></td>
+            </tr>
+
+            <tr>
+                <td>Class</td>
+                <td id="studentClass"></td>
+            </tr>
+
+            <tr>
+                <td>Address</td>
+                <td id="address"></td>
+            </tr>
+
+            <tr>
+                <td>Parent Details</td>
+                <td id="parentDetails"></td>
+            </tr>
+
+            <tr>
+                <td>Parent Occupation</td>
+                <td id="parentOccupation"></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="students.js"></script>
+
+<script>
+
+const rollNo =
+localStorage.getItem("currentStudent");
+
+let student;
+
+if(
+    typeof students !== "undefined" &&
+    rollNo &&
+    students[rollNo.toUpperCase()]
+){
+    student = students[rollNo.toUpperCase()];
+}
+else{
+
+    student = {
+        name:"Demo Student",
+        rollNumber:"DEMO001",
+        dob:"010100",
+        class:"Grade 10-A",
+        address:"Demo Address",
+        parentDetails:"Demo Parent",
+        parentOccupation:"Demo Occupation"
+    };
+}
+
+document.getElementById("name").textContent =
+student.name;
+
+document.getElementById("rollNumber").textContent =
+student.rollNumber;
+
+const formattedDob =
+student.dob.substring(0,2) + "-" +
+student.dob.substring(2,4) + "-20" +
+student.dob.substring(4,6);
+
+document.getElementById("dob").textContent =
+formattedDob;
+
+document.getElementById("studentClass").textContent =
+student.class;
+
+document.getElementById("address").textContent =
+student.address;
+
+document.getElementById("parentDetails").textContent =
+student.parentDetails;
+
+document.getElementById("parentOccupation").textContent =
+student.parentOccupation;
+
+document.getElementById("navName").textContent =
+student.name;
+
+document.getElementById("navMeta").textContent =
+`${student.class} • ${student.rollNumber}`;
+
+const initials =
+student.name
+.split(" ")
+.map(word => word[0])
+.join("")
+.substring(0,2)
+.toUpperCase();
+
+document.getElementById("avatar").textContent =
+initials;
+
+</script>
+
+</body>
+</html>

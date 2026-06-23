@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        135deg,
+        rgba(191, 149, 63, 0.45) 0%,
+        rgba(252, 246, 186, 0.30) 25%,
+        rgba(179, 135, 40, 0.55) 50%,
+        rgba(251, 245, 183, 0.30) 75%,
+        rgba(170, 119, 28, 0.60) 100%
+    ), url('slider01 copy.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 25px;
+}
+
+/* Container */
+.dashboard-container {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-top: 4px solid #0a1931;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Header */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    color: #0a1931;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #666;
+    font-size: 15px;
+}
+
+/* Student Profile Bar */
+.profile-bar {
+    background: rgba(10, 25, 49, 0.05);
+    border: 1px solid rgba(10, 25, 49, 0.10);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.student-info h3 {
+    color: #0a1931;
+    margin-bottom: 4px;
+}
+
+.student-info p {
+    color: #666;
+    font-size: 14px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0a1931, #b38728);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Grid */
+.dashboard-grid {
+    display: grid;
+    /* Cleaned up responsive grid columns */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Cards */
+.dashboard-card {
+    background: white;
+    border: 1px solid #ececec;
+    border-top: 3px solid rgba(10, 25, 49, 0.12);
+    border-radius: 10px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card:hover {
+    border-color: rgba(10, 25, 49, 0.18);
+    border-top-color: #0a1931; /* Subtle premium feel on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(170, 119, 28, 0.12);
+}
+
+.dashboard-card h3 {
+    color: #0a1931;
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.dashboard-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Footer */
+.footer {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #0a1931, #b38728);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.logout-btn:hover {
+    opacity: 0.9;
+}
+
+/* Mobile Responsiveness */
+@media(max-width: 768px) {
+    .dashboard-container {
+        padding: 25px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+    }
+
+    .profile-bar {
+        flex-direction: column-reverse; /* Avatar on top looks cleaner on mobile */
+        text-align: center;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Student Dashboard</h1>
+        <p>Welcome back. Select a section to continue.</p>
+    </div>
+
+    <div class="profile-bar">
+        <div class="student-info">
+            <h3 id="studentName"></h3>
+            <p id="studentDetails"></p>
+        </div>
+        <div class="avatar" id="studentAvatar"></div>
+    </div>
+
+    <div class="dashboard-grid">
+        <a href="student-profile.html" class="dashboard-card">
+            <h3>Student Profile</h3>
+            <p>View personal details, address, class information and parent records.</p>
+        </a>
+
+        <a href="attendance.html" class="dashboard-card">
+            <h3>Attendance</h3>
+            <p>Track attendance percentage and view attendance records.</p>
+        </a>
+
+        <a href="homework.html" class="dashboard-card">
+            <h3>Homework</h3>
+            <p>View assigned homework, submissions and due dates.</p>
+        </a>
+
+        <a href="reportcard.html" class="dashboard-card">
+            <h3>Report Card</h3>
+            <p>Access examination results, grades and academic performance.</p>
+        </a>
+
+        <a href="timetable.html" class="dashboard-card">
+            <h3>Class Timetable</h3>
+            <p>Check daily and weekly class schedules and timings.</p>
+        </a>
+    </div>
+
+    <div class="footer">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script src="students.js"></script>
+
+<script>
+const rollNo = localStorage.getItem("currentStudent");
+let student;
+
+if (typeof students !== "undefined" && rollNo && students[rollNo]) {
+    student = students[rollNo];
+} else {
+    student = {
+        name: "Demo Student",
+        rollNumber: "DEMO001",
+        class: "Grade 10-A"
+    };
+}
+
+document.getElementById("studentName").textContent = student.name;
+document.getElementById("studentDetails").textContent = `Roll No: ${student.rollNumber} | Class: ${student.class}`;
+
+const initials = student.name
+    .split(" ")
+    .map(word => word[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
+
+document.getElementById("studentAvatar").textContent = initials;
+
+function logout() {
+    localStorage.removeItem("currentStudent");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
